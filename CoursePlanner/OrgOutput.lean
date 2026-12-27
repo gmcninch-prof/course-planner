@@ -30,17 +30,17 @@ def entryToOrg (courseName : String) (day : AcademicDay) (entry : CalEntry) : Op
   match entry with
   | .event time loc eventType desc _ seq _ =>
       let seqStr := match seq with | some n => s!"\n   {eventType} {n}" | none => s!"\n   {eventType}"
-      let ts := formatOrgTimestamp day.date day.tuftsDow time
+      let ts := formatOrgTimestamp day.date (actualDow day.date) time
       some s!"** {courseName}: {desc}\n   {ts}\n   {loc}{seqStr}\n   {desc}"
   | .deadline time desc _ seq _ =>
       let seqStr := match seq with | some n => s!"Assignment {n}" | none => "Assignment"
-      let ts := formatOrgTimestamp day.date day.tuftsDow time
+      let ts := formatOrgTimestamp day.date (actualDow day.date) time
       some s!"** {courseName}: {seqStr}\n   {ts}\n   {desc}"
   | .meeting desc time loc _ =>
-      let ts := formatOrgTimestamp day.date day.tuftsDow time
+      let ts := formatOrgTimestamp day.date (actualDow day.date) time
       s!"** {courseName}: {desc} ({loc})\n   {ts}"
   | .task desc _ =>
-      let ts := formatOrgTimestamp day.date day.tuftsDow .allDay
+      let ts := formatOrgTimestamp day.date (actualDow day.date) .allDay
       s!"** {courseName}: {desc}\n   {ts}"
   | .noClass _ => none
   | .admin _ => none

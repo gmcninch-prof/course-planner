@@ -58,7 +58,7 @@ def entryDetails : CalEntry → String
 
 def entryToRow (day : AcademicDay) (entry : CalEntry) : Vector TableCell 5 :=
   #v[ textCell (formatDate day.date)
-    , textCell (formatDOW day.tuftsDow)
+    , textCell (formatDOW (actualDow day.date))
     , textCell (entryLabel entry)
     , textCell (toString day.week)
     , textCell (entryDetails entry)
