@@ -196,10 +196,13 @@ def applyComponent (comp : CourseComponent) (courseName : Option String) (days :
   days'
 where
   action : CourseComponent → AcademicDay → ComponentAction
-    | .appointment _ _ _ _ => fun day =>
+    | comp@(.appointment _ _ _ _) => fun day =>
       let hasExam := day.entries.any (fun e => match e with | .event _ _ .Exam _ _ _ _ => true | _ => false)
       if !day.univOpen || day.status != .inTerm then .skip
-      else if hasExam then .suppress
+      -- an exam only uses up a sequence number (and topic) if this
+      -- component was actually scheduled to meet that day
+      else if hasExam then
+        if comp.sched.any (matchesSchedule · day) then .suppress else .skip
       else .fire
     | .assignment _ _ _  => fun day =>
       if !day.univOpen || day.status != .inTerm then .skip 
