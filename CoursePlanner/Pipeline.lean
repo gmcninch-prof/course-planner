@@ -1,5 +1,5 @@
 --
--- Time-stamp: <2026-05-05 Tue 12:28 EDT - george@sortilege>
+-- Time-stamp: <2026-12-30 Wed 11:17 EST - george@valhalla>
 --
 
 import Std.Time
@@ -26,7 +26,7 @@ def expandDateRange (dr : Calendar.DateRange) : Except String (List PlainDate) :
 /-- Build a skeleton AcademicDay from a PlainDate and SemPhase -/
 def makeDay (base : PlainDate) (status : SemPhase) (date : PlainDate) : AcademicDay :=
   { date     := date
-  , tuftsDow := actualDow date         
+  , tuftsDow := actualDow date
   , univOpen := true
   , status   := status
   , entries  := []
@@ -85,7 +85,7 @@ def applyExceptions (exceptions : List Semester.Exception) (days : List Academic
 def matchesWeekParity (anchor : String) (day : AcademicDay) : Bool :=
   match PlainDate.parse anchor with
   | .ok anchorDate =>
-      let diff : Day.Offset := day.date.toDaysSinceUNIXEpoch - anchorDate.toDaysSinceUNIXEpoch
+      let diff : Day.Offset := day.date.toEpochDay - anchorDate.toEpochDay
       diff.val >= 0 && (weekSince anchorDate day.date - 1) % 2 == 0
   | .error _       => false
 
@@ -102,7 +102,7 @@ def matchesFirstDue (firstDue : Option String) (day : AcademicDay) : Bool :=
   | some d =>
       match PlainDate.parse d with
       | .ok firstDueDate =>
-          let diff : Day.Offset := day.date.toDaysSinceUNIXEpoch - firstDueDate.toDaysSinceUNIXEpoch
+          let diff : Day.Offset := day.date.toEpochDay - firstDueDate.toEpochDay
           diff.val >= 0
       | .error _ => false
 
@@ -157,19 +157,19 @@ def makeEntry (comp : CourseComponent)
               (courseName : Option String) : CalEntry :=
   match comp with
   | .appointment _ _ _ .Lecture        => .event (sdTime sd) (sdLoc sd) .Lecture desc [] seq courseName
-  | .appointment _ _ _ .OfficeHours    => .event (sdTime sd) (sdLoc sd) .OfficeHour desc [] seq courseName  
-  | .appointment _ _ _ .GradMeeting    => .event (sdTime sd) (sdLoc sd) .GradMeeting desc [] seq courseName  
-  | .appointment _ _ _ (.Recitation _) => .event (sdTime sd) (sdLoc sd) .Recitation desc [] seq courseName  
+  | .appointment _ _ _ .OfficeHours    => .event (sdTime sd) (sdLoc sd) .OfficeHour desc [] seq courseName
+  | .appointment _ _ _ .GradMeeting    => .event (sdTime sd) (sdLoc sd) .GradMeeting desc [] seq courseName
+  | .appointment _ _ _ (.Recitation _) => .event (sdTime sd) (sdLoc sd) .Recitation desc [] seq courseName
   | .assignment _ _ _                  => .deadline (sdTime sd) desc [] seq courseName
   | .exam _ _                          => .event (sdTime sd) (sdLoc sd) .Exam desc [] seq courseName
   | .task _ _                          => .task desc courseName
-  
-  
+
+
 inductive ComponentAction where
   | skip     -- don't fire, don't increment sequence
   | suppress -- increment sequence but don't add entry
   | fire     -- add entry and increment
-  
+
 def applyComponent (comp : CourseComponent) (courseName : Option String) (days : List AcademicDay) : List AcademicDay :=
   let scheds := comp.sched
   let (_, days') := days.foldl
@@ -205,21 +205,21 @@ where
         if comp.sched.any (matchesSchedule · day) then .suppress else .skip
       else .fire
     | .assignment _ _ _  => fun day =>
-      if !day.univOpen || day.status != .inTerm then .skip 
+      if !day.univOpen || day.status != .inTerm then .skip
       else .fire
     | _ => fun day =>
-      if !day.univOpen then .skip 
-      else .fire  
-  
+      if !day.univOpen then .skip
+      else .fire
+
 def addCourseEntries (course : Course) (days : List AcademicDay) : List AcademicDay :=
   let exams := course.components.filter (fun c => match c with | .exam _ _ => true | _ => false)
   let others := course.components.filter (fun c => match c with | .exam _ _ => false | _ => true)
   let days := exams.foldl (fun days comp => applyComponent comp (some course.title) days) days
-  others.foldl (fun days comp => applyComponent comp (some course.title) days) days  
+  others.foldl (fun days comp => applyComponent comp (some course.title) days) days
 
 structure CourseCalendar where
   course : Course
-  days   : List AcademicDay   
+  days   : List AcademicDay
 
 def courseCalendar (course : Course) (specs : List SemSpec) : Except String CourseCalendar := do
   let semId := course.semester
@@ -229,7 +229,6 @@ def courseCalendar (course : Course) (specs : List SemSpec) : Except String Cour
   let days ← semesterDates spec
   let days := addCourseEntries course (applyExceptions spec.exceptions days)
   return { course, days }
-    
-  
-end Pipeline
 
+
+end Pipeline
