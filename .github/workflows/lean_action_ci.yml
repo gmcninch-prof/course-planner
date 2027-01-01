@@ -12,5 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: leanprover/lean-action@v1
+        with:
+          test: true  # fail if there is no test driver, rather than skipping the tests
       - name: Check example spec still parses
         run: make check-examples
