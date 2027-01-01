@@ -86,12 +86,12 @@ instance : Codec.Decode ScheduleDetails where
                 else
                   pure <| .dowDue dow deadline (some fd)
     | .Record "Date" fs => do
-        let date     ← Codec.decodeField "date" fs
+        let date     ← decodeDateField "date" fs
         let time     ← Codec.decodeField "time" fs
         let location ← Codec.decodeField "location" fs
         pure <| .date date time location
     | .Record "DateDue" fs => do
-        let date     ← Codec.decodeField "date" fs
+        let date     ← decodeDateField "date" fs
         let deadline ← Codec.decodeField "deadline" fs
         pure <| .dateDue date deadline
     | .Record "EveryOtherWeek" fs => do

@@ -1,6 +1,7 @@
 name = "course-planner"
 version = "0.1.0"
 defaultTargets = ["course_planner"]
+testDriver = "CoursePlannerTests"
 
 [[require]]
 name = "mlml"
@@ -18,3 +19,6 @@ name = "CoursePlanner"
 [[lean_exe]]
 name = "course_planner"
 root = "Main"
+
+[[lean_lib]]
+name = "CoursePlannerTests"

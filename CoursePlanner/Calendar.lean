@@ -54,6 +54,18 @@ instance : Codec.Decode Term where
     | e            => .error s!"Expected Term; got {repr e}"
 
 
+/-- Check that `s` is a valid "YYYY-MM-DD" date. -/
+def checkDate (s : String) : Except String String :=
+  match Std.Time.PlainDate.parse s with
+  | .ok _    => .ok s
+  | .error e => .error s!"couldn't parse date \"{s}\" (expected YYYY-MM-DD): {e}"
+
+/-- Decode a field holding a "YYYY-MM-DD" date, rejecting malformed dates. -/
+def decodeDateField (name : String) (fs : List (Field .Resolved)) : Except String String := do
+  match checkDate (← Codec.decodeField name fs) with
+  | .ok s    => pure s
+  | .error e => .error s!"{name}: {e}"
+
 /-- Date Range -/
 
 structure DateRange where
@@ -64,8 +76,8 @@ structure DateRange where
 instance : Codec.Decode DateRange where
   decode
     | .Record "Range" fs => do
-        let start ← Codec.decodeField "start" fs
-        let stop  ← Codec.decodeField "stop" fs
+        let start ← decodeDateField "start" fs
+        let stop  ← decodeDateField "stop" fs
         pure { start, stop }
     | e => .error s!"Expected DateRange; got {repr e}"
 

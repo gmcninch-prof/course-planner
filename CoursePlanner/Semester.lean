@@ -17,12 +17,10 @@ inductive ExceptDate where
   deriving Repr
 
 instance : Codec.Decode ExceptDate where
-  decode expr := open Codec in
-    (do let dr ← (Decode.decode expr : Except String DateRange)
-        pure <| .range dr)  <|>
-    (do let d ← (Decode.decode expr : Except String String)
-        pure <| .single d)  <|>
-    .error s!"Expected ExceptDate (Range constructor or string); got {repr expr}"
+  decode
+    | e@(.Record "Range" _) => .range <$> Codec.Decode.decode e
+    | .StrLit d => .single <$> checkDate d
+    | e => .error s!"Expected ExceptDate (Range constructor or string); got {repr e}"
 
 /-- A semester calendar exception -- holiday, admin note, alternate DOW, or no-class day -/
 inductive Exception where
