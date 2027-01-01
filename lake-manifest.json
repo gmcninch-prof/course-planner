@@ -15,7 +15,7 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "5606cfdfafb6d4a2ad3a1650743bde3a86c02dfe",
+   "rev": "2a6faac0968ea1502a986fdbc3da9c7ee1374730",
    "name": "mlml",
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",
