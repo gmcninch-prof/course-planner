@@ -32,8 +32,31 @@ Markdown reports written to `<output-dir>`:
 Org reports written to `<org-output-dir>`:
 - `<Course>--<AY>--<Term>.org` — emacs org-mode calendar info
 
-For more information, see the `Makefile` `test` target, the specs in
-`examples/` and the resulting output data (markdown and org) in `examples/`.
+An example course spec and semester specs are in `examples/`. To generate its
+reports in `output/`, run `make check-examples`; `make test` also tidies the
+Markdown with `pandoc`, and `make test-html` and `make test-pdf` convert it.
+
+The lecture report looks like this:
+
+| Date | DOW | Desc | Week | Details |
+| --- | --- | --- | --- | --- |
+| 01/14 | Wed | Lecture 1 | 1 | 10:30-11:45 JCC 140 - 13.1: Limits; 13.2: partial derivatives |
+| 01/19 | Mon | Univ | 2 | **No classes** *MLK Holiday* |
+
+and the org report like this:
+
+```org
+** Math136: 13.1: Limits; 13.2: partial derivatives
+   <2026-01-14 Wed 10:30-11:45>
+   JCC 140
+   Lecture 1
+   13.1: Limits; 13.2: partial derivatives
+```
+
+## Tests
+
+`lake test` runs the unit tests in `CoursePlannerTests/`. They are checked at
+compile time, so a failing test is a build error.
 
 ## Per-course Makefile
 

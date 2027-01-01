@@ -7,10 +7,7 @@ INSTALL_DIR = $(HOME)/.local/bin
 OUTPUT_DIR = output
 
 TEST_DATA         = examples/math136-spring26.mlml
-TEST_OUTPUT       = examples
 TEST_SEMESTER_DIR = examples/semester-specs
-TEST_MD_FILES     = $(wildcard $(TEST_OUTPUT)*.md)
-TEST_ORG_OUTPUT   = $(TEST_OUTPUT)
 
 
 .PHONY: all build install clean reports check-examples test test-html test-pdf test-reports
@@ -32,9 +29,7 @@ $(OUTPUT_DIR):
 
 clean:
 	lake clean
-	rm -f $(OUTPUT_DIR)/*.md
-	rm -f $(TEST_OUTPUT)*.md
-	rm -rf $(TEST_ORG_DIR)/*.org
+	rm -f $(addprefix $(OUTPUT_DIR)/*.,md html pdf org)
 
 update:
 	lake update
@@ -47,18 +42,19 @@ update:
 # catches drift between examples/*.mlml and the current decoders/schema
 # (course_planner now exits non-zero on a Course/Pipeline error, so this
 # fails loudly rather than silently printing and continuing)
-check-examples:
-	lake exe course_planner $(TEST_DATA) $(TEST_OUTPUT) $(TEST_ORG_OUTPUT) $(TEST_SEMESTER_DIR)
+# reports are written to $(OUTPUT_DIR), which git ignores
+check-examples: | $(OUTPUT_DIR)
+	lake exe course_planner $(TEST_DATA) $(OUTPUT_DIR) $(OUTPUT_DIR) $(TEST_SEMESTER_DIR)
 
 test: check-examples
-	for f in $(TEST_OUTPUT)/*.md; do pandoc -f markdown-smart -t gfm -o $$f $$f; done
+	for f in $(OUTPUT_DIR)/*.md; do pandoc -f markdown-smart -t gfm -o $$f $$f; done
 
 test-html: test
-	for f in $(TEST_OUTPUT)/*.md; do \
+	for f in $(OUTPUT_DIR)/*.md; do \
 	    pandoc -f markdown-smart -t html5 -o $${f%.md}.html $$f; \
 	done
 
 test-pdf: test
-	for f in $(TEST_OUTPUT)/*.md; do \
+	for f in $(OUTPUT_DIR)/*.md; do \
 	    pandoc -f markdown-smart -t pdf -o $${f%.md}.pdf $$f; \
 	done
