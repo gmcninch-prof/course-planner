@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- |
 | 01/14 | Wed | Lecture 1 | 1 | 10:30-11:45 JCC 140 - 13.1: Limits; 13.2: partial derivatives |
 | 01/19 | Mon | Univ | 2 | **No classes** *MLK Holiday* |
-| 01/21 | Mon | Lecture 2 | 2 | 10:30-11:45 JCC 140 - 10.1: Measurement in R^n; 13.3: The Mean Value Theorem and directional derivatives |
+| 01/21 | Wed | Lecture 2 | 2 | 10:30-11:45 JCC 140 - 10.1: Measurement in R^n; 13.3: The Mean Value Theorem and directional derivatives |
 | 01/26 | Mon | Lecture 3 | 3 | 10:30-11:45 JCC 140 - snow |
 | 01/28 | Wed | Lecture 4 | 3 | 10:30-11:45 JCC 140 - 10.2, 10.3, 11.1: convergence; open and closed sets in R^n; continuity |
 | 02/02 | Mon | Lecture 5 | 4 | 10:30-11:45 JCC 140 - 11.2, 11.3: sequential compactness; pathwise connectedness |
@@ -13,7 +13,7 @@
 | 02/11 | Wed | Lecture 8 | 5 | 10:30-11:45 JCC 140 - 14.2: quadratics, Hessian and 2nd derivs |
 | 02/16 | Mon | Univ | 6 | **No classes** *Presidents' Day* |
 | 02/18 | Wed | Exam | 6 | 10:30-11:45 JCC 140 - midterm 1 |
-| 02/19 | Mon | Lecture 10 | 6 | 10:30-11:45 JCC 140 - 14.3: Second order approximation |
+| 02/19 | Thu | Lecture 10 | 6 | 10:30-11:45 JCC 140 - 14.3: Second order approximation |
 | 02/23 | Mon | Lecture 11 | 7 | 10:30-11:45 JCC 140 - 15.1: Linear maps and matrices |
 | 02/25 | Wed | Lecture 12 | 7 | 10:30-11:45 JCC 140 - 15.2: derivative matrix, differential |
 | 03/02 | Mon | Lecture 13 | 8 | 10:30-11:45 JCC 140 - 15.3: The chain rule |

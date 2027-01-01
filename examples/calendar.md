@@ -6,9 +6,9 @@
 | 01/14 | Wed | Lecture 1 | 1 | 10:30-11:45 JCC 140 - 13.1: Limits; 13.2: partial derivatives |
 | 01/15 | Thu | Office Hours | 1 | 15:00-16:00 JCC 587 - Office Hours |
 | 01/19 | Mon | Univ | 2 | **No classes** *MLK Holiday* |
-| 01/21 | Mon | Lecture 2 | 2 | 10:30-11:45 JCC 140 - 10.1: Measurement in R^n; 13.3: The Mean Value Theorem and directional derivatives |
-| 01/21 | Mon | Univ | 2 | *Monday Schedule* |
-| 01/21 | Mon | Univ | 2 | *Last day to add a course* |
+| 01/21 | Wed | Lecture 2 | 2 | 10:30-11:45 JCC 140 - 10.1: Measurement in R^n; 13.3: The Mean Value Theorem and directional derivatives |
+| 01/21 | Wed | Univ | 2 | *Monday Schedule* |
+| 01/21 | Wed | Univ | 2 | *Last day to add a course* |
 | 01/22 | Thu | Office Hours | 2 | 15:00-16:00 JCC 587 - Office Hours |
 | 01/23 | Fri | Assignment 1 | 2 | 23:59 partials |
 | 01/23 | Fri | Recitation 1 | 2 | 13:30-14:20 JCC 141 - recitation |
@@ -31,10 +31,10 @@
 | 02/16 | Mon | Univ | 6 | **No classes** *Presidents' Day* |
 | 02/18 | Wed | Exam | 6 | 10:30-11:45 JCC 140 - midterm 1 |
 | 02/18 | Wed | Univ | 6 | *Last day to drop without record* |
-| 02/19 | Mon | Lecture 10 | 6 | 10:30-11:45 JCC 140 - 14.3: Second order approximation |
-| 02/19 | Mon | Univ | 6 | *Monday Schedule* |
+| 02/19 | Thu | Lecture 10 | 6 | 10:30-11:45 JCC 140 - 14.3: Second order approximation |
+| 02/19 | Thu | Univ | 6 | *Monday Schedule* |
 | 02/20 | Fri | Assignment 5 | 6 | 23:59 Weekly homework |
-| 02/20 | Fri | Recitation 4 | 6 | 13:30-14:20 JCC 141 - recitation |
+| 02/20 | Fri | Recitation 3 | 6 | 13:30-14:20 JCC 141 - recitation |
 | 02/23 | Mon | Lecture 11 | 7 | 10:30-11:45 JCC 140 - 15.1: Linear maps and matrices |
 | 02/25 | Wed | Office Hours | 7 | 15:00-16:00 JCC 587 - Office Hours |
 | 02/25 | Wed | Lecture 12 | 7 | 10:30-11:45 JCC 140 - 15.2: derivative matrix, differential |
@@ -45,7 +45,7 @@
 | 03/04 | Wed | Lecture 14 | 8 | 10:30-11:45 JCC 140 - 16.1: Functions of a single variable and maps in the plane |
 | 03/05 | Thu | Office Hours | 8 | 15:00-16:00 JCC 587 - Office Hours |
 | 03/06 | Fri | Assignment 7 | 8 | 23:59 Weekly homework |
-| 03/06 | Fri | Recitation 5 | 8 | 13:30-14:20 JCC 141 - recitation |
+| 03/06 | Fri | Recitation 4 | 8 | 13:30-14:20 JCC 141 - recitation |
 | 03/09 | Mon | Lecture 15 | 9 | 10:30-11:45 JCC 140 - 16.2: Stability of non-linear maps |
 | 03/11 | Wed | Office Hours | 9 | 15:00-16:00 JCC 587 - Office Hours |
 | 03/11 | Wed | Lecture 16 | 9 | 10:30-11:45 JCC 140 - 16.3: Minimization principle and the general inverse function theorem |
@@ -72,7 +72,7 @@
 | 04/01 | Wed | Univ | 12 | *Last day to withdraw with a 'W'* |
 | 04/02 | Thu | Office Hours | 12 | 15:00-16:00 JCC 587 - Office Hours |
 | 04/03 | Fri | Assignment 10 | 12 | 23:59 Weekly homework |
-| 04/03 | Fri | Recitation 7 | 12 | 13:30-14:20 JCC 141 - recitation |
+| 04/03 | Fri | Recitation 5 | 12 | 13:30-14:20 JCC 141 - recitation |
 | 04/06 | Mon | Lecture 21 | 13 | 10:30-11:45 JCC 140 - 18.1: Integration of functions on generalized rectangles |
 | 04/08 | Wed | Office Hours | 13 | 15:00-16:00 JCC 587 - Office Hours |
 | 04/08 | Wed | Lecture 22 | 13 | 10:30-11:45 JCC 140 - 18.2: Continuity and integrability |
@@ -83,7 +83,7 @@
 | 04/15 | Wed | Lecture 24 | 14 | 10:30-11:45 JCC 140 - 19.1: Iterated integrals |
 | 04/16 | Thu | Office Hours | 14 | 15:00-16:00 JCC 587 - Office Hours |
 | 04/17 | Fri | Assignment 12 | 14 | 23:59 Weekly homework |
-| 04/17 | Fri | Recitation 8 | 14 | 13:30-14:20 JCC 141 - recitation |
+| 04/17 | Fri | Recitation 6 | 14 | 13:30-14:20 JCC 141 - recitation |
 | 04/20 | Mon | Univ | 15 | **No classes** *Patriots' Day* |
 | 04/22 | Wed | Office Hours | 15 | 15:00-16:00 JCC 587 - Office Hours |
 | 04/22 | Wed | Lecture 25 | 15 | 10:30-11:45 JCC 140 - 19.2: Change of variables: statements and examples |
