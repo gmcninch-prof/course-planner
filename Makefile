@@ -10,7 +10,7 @@ TEST_DATA         = examples/math136-spring26.mlml
 TEST_SEMESTER_DIR = examples/semester-specs
 
 
-.PHONY: all build install clean reports check-examples test test-html test-pdf test-reports
+.PHONY: all build install clean reports test unit-tests check-examples example-md example-html example-pdf
 
 all: build # test
 
@@ -38,6 +38,12 @@ update:
 #--------------------------------------------------------------------------------
 # testing...
 
+# the same checks as CI
+test: unit-tests check-examples
+
+unit-tests:
+	lake test
+
 # parses the example course spec and runs it through the pipeline --
 # catches drift between examples/*.mlml and the current decoders/schema
 # (course_planner now exits non-zero on a Course/Pipeline error, so this
@@ -46,15 +52,18 @@ update:
 check-examples: | $(OUTPUT_DIR)
 	lake exe course_planner $(TEST_DATA) $(OUTPUT_DIR) $(OUTPUT_DIR) $(TEST_SEMESTER_DIR)
 
-test: check-examples
+#--------------------------------------------------------------------------------
+# format the example reports; these need pandoc
+
+example-md: check-examples
 	for f in $(OUTPUT_DIR)/*.md; do pandoc -f markdown-smart -t gfm -o $$f $$f; done
 
-test-html: test
+example-html: example-md
 	for f in $(OUTPUT_DIR)/*.md; do \
 	    pandoc -f markdown-smart -t html5 -o $${f%.md}.html $$f; \
 	done
 
-test-pdf: test
+example-pdf: example-md
 	for f in $(OUTPUT_DIR)/*.md; do \
 	    pandoc -f markdown-smart -t pdf -o $${f%.md}.pdf $$f; \
 	done

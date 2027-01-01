@@ -33,8 +33,9 @@ Org reports written to `<org-output-dir>`:
 - `<Course>--<AY>--<Term>.org` — emacs org-mode calendar info
 
 An example course spec and semester specs are in `examples/`. To generate its
-reports in `output/`, run `make check-examples`; `make test` also tidies the
-Markdown with `pandoc`, and `make test-html` and `make test-pdf` convert it.
+reports in `output/`, run `make check-examples`. With `pandoc` installed,
+`make example-md` also tidies the Markdown, and `make example-html` and
+`make example-pdf` convert it.
 
 The lecture report looks like this:
 
@@ -57,6 +58,9 @@ and the org report like this:
 
 `lake test` runs the unit tests in `CoursePlannerTests/`. They are checked at
 compile time, so a failing test is a build error.
+
+`make test` runs the unit tests and then `make check-examples`, which runs the
+program on the example specs. CI does the same.
 
 ## Per-course Makefile
 
